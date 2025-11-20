@@ -1,0 +1,22 @@
+<h1>Novo Veículo</h1>
+
+
+ <% if notice %>
+  <div class="alert alert-success">
+    <%= notice %>
+  </div>
+<% end %>
+
+
+<%= simple_form_for @vehicle do |f| %>
+  <div class="form-inputs">
+    <%= f.input :brand,  label: "Marca" %>
+    <%= f.input :model,  label: "Modelo" %>
+    <%= f.input :year,   label: "Ano", input_html: { min: 1900, max: Time.current.year } %>
+    <%= f.input :kind,   label: "Tipo" %>
+  </div>
+
+  <div class="form-actions mt-3">
+    <%= f.button :submit, "Salvar Veículo", class: "btn btn-primary" %>
+  </div>
+<% end %>

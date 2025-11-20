@@ -1,0 +1,18 @@
+<!-- app/views/vehicles/index.html.erb -->
+<h1>Lista de Veículos</h1>
+
+<% if @vehicles.any? %>
+  <ul>
+    <% @vehicles.each do |vehicle| %>
+      <li><%= vehicle.id %> – <%= vehicle.model || "Sem modelo" %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Nenhum veículo cadastrado.</p>
+<% end %>
+
+<%= link_to "Cadastrar novo", new_vehicle_path if defined?(new_vehicle_path) %>
+<br>
+<!-- Proteção de segurança – só mostra o link se esse helper de rota realmente existir -->
+
+<%= link_to "Voltar para a página inicial", root_path if defined?(root_path) %>
